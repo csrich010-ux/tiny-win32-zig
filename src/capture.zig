@@ -367,6 +367,10 @@ fn overlayProc(hwnd: w.HANDLE, msg: u32, wp: w.WPARAM, lp: w.LPARAM) callconv(.w
             }
             return 0;
         },
+        w.WM_CLOSE => { // Alt+F4
+            cancelAll();
+            return 0;
+        },
         else => {},
     }
     return w.DefWindowProcW(hwnd, msg, wp, lp);
