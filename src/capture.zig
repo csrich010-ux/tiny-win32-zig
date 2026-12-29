@@ -738,7 +738,7 @@ fn setDpiAware() void {
     const user32 = w.LoadLibraryW(L("user32.dll"));
     if (user32 != 0) {
         if (w.GetProcAddress(user32, "SetProcessDpiAwarenessContext")) |p| {
-            const f: *const fn (isize) callconv(.winapi) w.BOOL = @ptrCast(p);
+            const f: *const fn (isize) callconv(.winapi) w.BOOL = @ptrCast(@alignCast(p));
             if (f(-4) != 0) return; // PER_MONITOR_AWARE_V2
         }
     }

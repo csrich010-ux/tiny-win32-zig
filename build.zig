@@ -23,10 +23,12 @@ const tools = [_]Tool{
 
 // zig build             全部作る (zig-out/ja と zig-out/en)
 // zig build -Dtool=qr   1つだけ作る
+// zig build -Darm64     ARM64 版 (Snapdragon の Surface など)
 // zig build test        計算部分のテスト
 pub fn build(b: *std.Build) void {
     const only = b.option([]const u8, "tool", "Build a single tool, e.g. qr");
-    const target = b.resolveTargetQuery(.{ .cpu_arch = .x86_64, .os_tag = .windows, .abi = .gnu });
+    const arm64 = b.option(bool, "arm64", "Build for Windows on ARM64 instead of x64") orelse false;
+    const target = b.resolveTargetQuery(.{ .cpu_arch = if (arm64) .aarch64 else .x86_64, .os_tag = .windows, .abi = .gnu });
 
     for ([_]bool{ false, true }) |english| {
         const opt = b.addOptions();
