@@ -1,0 +1,93 @@
+name: CI
+
+on:
+  push:
+    branches: ['**']
+  pull_request:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x64
+            os: windows-latest
+            zig: x86_64
+            sha256: b03f477a1943673e02aca0f570e8030dffd536ce1f45cbc4d3326ec31159562e
+            machine: '8664'
+          - arch: arm64
+            os: windows-11-arm
+            zig: aarch64
+            sha256: 4789895bdb1e312a2ea73b2a7c0a0cc8d2ab62ba6976e834a7c54cf443377c15
+            machine: aa64
+            flags: -Darm64
+    name: ${{ matrix.arch }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    defaults:
+      run:
+        shell: pwsh
+    env:
+      ZIG_VERSION: 0.17.1
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install Zig
+        run: |
+          $dir = "zig-${{ matrix.zig }}-windows-$env:ZIG_VERSION"
+          $zip = "$env:RUNNER_TEMP\zig.zip"
+          curl.exe -fsSL --retry 3 -o $zip "https://ziglang.org/download/$env:ZIG_VERSION/$dir.zip"
+          if ($LASTEXITCODE) { throw 'download failed' }
+          if ((Get-FileHash $zip).Hash -ne '${{ matrix.sha256 }}') { throw 'checksum mismatch' }
+          tar -xf $zip -C $env:RUNNER_TEMP
+          "$env:RUNNER_TEMP\$dir" >> $env:GITHUB_PATH
+
+      - run: zig build test
+      - run: zig build ${{ matrix.flags }}
+      - run: ./test/smoke.ps1 -Machine ${{ matrix.machine }}
+
+      - name: Package
+        run: |
+          foreach ($lang in 'en', 'ja') {
+            Get-ChildItem "zig-out/$lang" -Exclude *.exe | Remove-Item
+            Rename-Item "zig-out/$lang" "tiny-win32-zig-$lang"
+            Compress-Archive "zig-out/tiny-win32-zig-$lang" "tiny-win32-zig-$lang-${{ matrix.arch }}.zip"
+          }
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: tiny-win32-zig-${{ matrix.arch }}
+          path: '*.zip'
+          if-no-files-found: error
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: screenshots-${{ matrix.arch }}
+          path: shots
+
+  # attach the zips when a release is published
+  release:
+    if: github.event_name == 'release'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: tiny-win32-zig-*
+          path: dist
+          merge-multiple: true
+      - run: gh release upload "$GITHUB_REF_NAME" dist/*.zip --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
