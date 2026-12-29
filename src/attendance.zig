@@ -1,4 +1,4 @@
-// 出欠管理ツール ver 1.00
+// 出欠管理ツール ver 1.0.1
 // Excel や CSV の名簿を開いて、さがして、出欠を書き込むソフトです。
 const std = @import("std");
 const w = @import("win32.zig");
@@ -13,7 +13,7 @@ const s = ui.s;
 pub const panic = std.debug.FullPanic(ui.panicBox);
 
 const APP = T("出欠管理ツール");
-const VER = "ver 1.00";
+const VER = "ver 1.0.1";
 const MAX_MARKS = 6;
 const MAX_COLS = 200;
 const HEADER_CHOICES = 20;

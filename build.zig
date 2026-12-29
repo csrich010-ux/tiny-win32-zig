@@ -70,8 +70,8 @@ fn rc(b: *std.Build, name: []const u8, english: bool) []const u8 {
         \\#pragma code_page(65001)
         \\1 ICON "app.ico"
         \\1 VERSIONINFO
-        \\FILEVERSION 1,0,0,0
-        \\PRODUCTVERSION 1,0,0,0
+        \\FILEVERSION 1,0,1,0
+        \\PRODUCTVERSION 1,0,1,0
         \\FILEOS 0x40004
         \\FILETYPE 0x1
         \\BEGIN
@@ -80,10 +80,10 @@ fn rc(b: *std.Build, name: []const u8, english: bool) []const u8 {
         \\    BLOCK "{0s}04B0"
         \\    BEGIN
         \\      VALUE "FileDescription", "{1s}"
-        \\      VALUE "FileVersion", "1.00"
+        \\      VALUE "FileVersion", "1.0.1"
         \\      VALUE "OriginalFilename", "{1s}.exe"
         \\      VALUE "ProductName", "{1s}"
-        \\      VALUE "ProductVersion", "1.00"
+        \\      VALUE "ProductVersion", "1.0.1"
         \\    END
         \\  END
         \\  BLOCK "VarFileInfo"

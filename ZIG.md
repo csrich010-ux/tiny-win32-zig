@@ -58,5 +58,4 @@ Zig suits this project because the tools are small, mostly talk to Windows, and 
 - Try shipping ReleaseSafe with a smaller panic handler
 - Better screen reader support, since the buttons are drawn by hand
 - Keep PDF bookmarks and form fields when merging
-- ARM64 build
 - Follow Zig until 1.0

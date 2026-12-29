@@ -69,7 +69,7 @@ Cryptographic primitives (AES, MD5, SHA-256) come from Zig's standard library.
 - Old `.xls` files, password-protected workbooks and iPhone HEIC photos can't be opened.
 - Merging or splitting a PDF drops bookmarks and form fields.
 - Public holidays in Date Calculator are Japanese ones.
-- So far it has been tested under Wine, not on a wide range of real Windows machines. If something looks wrong, please open an issue. Try the renaming, replacing and deleting tools on a copy first.
+- Most of the testing so far was under Wine. CI starts every program on Windows (x64 and ARM64), but it has not been used on a wide range of real machines. If something looks wrong, please open an issue. Try the renaming, replacing and deleting tools on a copy first.
 
 ## Building
 
@@ -78,6 +78,7 @@ Needs Zig 0.17. No other dependencies. It cross-compiles from Linux or macOS too
 ```
 zig build              # everything, into zig-out/en and zig-out/ja
 zig build -Dtool=qr    # just one
+zig build -Darm64      # for Windows on ARM64
 zig build test
 ```
 

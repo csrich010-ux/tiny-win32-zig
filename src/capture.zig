@@ -12,7 +12,7 @@ const L = lang.L;
 const T = lang.T;
 
 const APP_NAME = T("画面キャプチャツール");
-const APP_VER = "ver 1.00";
+const APP_VER = "ver 1.0.1";
 
 const BG = w.rgb(0xEC, 0xE9, 0xD8); // ルナの色
 const DARK_BLUE = w.rgb(0x17, 0x37, 0x5E);

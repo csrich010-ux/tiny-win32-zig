@@ -191,7 +191,7 @@ fn wndProc(h: w.HANDLE, msg: u32, wp: w.WPARAM, lp: w.LPARAM) callconv(.winapi) 
             const dc = w.BeginPaint(h, &ps);
             var r = w.RECT{};
             _ = w.GetClientRect(h, &r);
-            ui.drawHeader(dc, r.right, spec.name, spec.sub, L("ver 1.00"), &ui.exeIcon);
+            ui.drawHeader(dc, r.right, spec.name, spec.sub, L("ver 1.0.1"), &ui.exeIcon);
             if (progAt != null) prog.draw(dc);
             if (spec.paint) |f| f(dc);
             _ = w.EndPaint(h, &ps);
@@ -881,6 +881,6 @@ pub fn form(a: Alloc, title: [:0]const u16, fields: []Field) bool {
 
 /// このソフトについて、の決まり文句
 pub fn about(comptime name: []const u8, comptime what: []const u8) [:0]const u16 {
-    return lang.raw(T(name) ++ "  ver 1.00\n\n" ++ T(what) ++ "\n\n" ++
+    return lang.raw(T(name) ++ "  ver 1.0.1\n\n" ++ T(what) ++ "\n\n" ++
         T("■ 動作環境\nWindows 10 / 11（64bit）\nインストール不要。消すときは exe を捨てるだけです。\n\n■ 免責事項\nこのソフトを使って何が起きても作者は責任を\n負いません。大切なファイルは必ずバックアップ\nを取ってから使用してください。"));
 }
