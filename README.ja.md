@@ -10,10 +10,14 @@ Zig と Win32 API だけで書いた Windows ソフト 16 本です。全部で 
 
 ## ダウンロード
 
-- [日本語版 16 本](download/tiny-win32-zig-1.0-ja.zip?raw=true)（zip、1.2 MB）
-- [英語版 16 本](download/tiny-win32-zig-1.0-en.zip?raw=true)（zip、1.2 MB）
+| | x64 | ARM64 |
+|---|---|---|
+| 日本語版 | [zip](https://github.com/csrich010-ux/tiny-win32-zig/releases/latest/download/tiny-win32-zig-ja-x64.zip) | [zip](https://github.com/csrich010-ux/tiny-win32-zig/releases/latest/download/tiny-win32-zig-ja-arm64.zip) |
+| 英語版 | [zip](https://github.com/csrich010-ux/tiny-win32-zig/releases/latest/download/tiny-win32-zig-en-x64.zip) | [zip](https://github.com/csrich010-ux/tiny-win32-zig/releases/latest/download/tiny-win32-zig-en-arm64.zip) |
 
-解凍して、使いたいものを起動するだけです。
+ふつうのパソコンは x64 です。ARM64 は、最近の Surface Pro など Snapdragon の機種用です。解凍して、使いたいものを起動するだけです。
+
+変更点は[リリースのページ](https://github.com/csrich010-ux/tiny-win32-zig/releases/latest)にあります。
 
 署名をしていないので、最初に「Windows によって PC が保護されました」と出ることがあります。「詳細情報」→「実行」で起動できます。
 

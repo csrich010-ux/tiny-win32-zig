@@ -10,10 +10,14 @@ They are real tools for office chores (Excel files, PDFs, renaming, QR codes, sc
 
 ## Download
 
-- [English, all 16 tools](download/tiny-win32-zig-1.0-en.zip?raw=true) (1.2 MB zip)
-- [Japanese, all 16 tools](download/tiny-win32-zig-1.0-ja.zip?raw=true) (1.2 MB zip)
+| | x64 | ARM64 |
+|---|---|---|
+| English | [zip](https://github.com/csrich010-ux/tiny-win32-zig/releases/latest/download/tiny-win32-zig-en-x64.zip) | [zip](https://github.com/csrich010-ux/tiny-win32-zig/releases/latest/download/tiny-win32-zig-en-arm64.zip) |
+| Japanese | [zip](https://github.com/csrich010-ux/tiny-win32-zig/releases/latest/download/tiny-win32-zig-ja-x64.zip) | [zip](https://github.com/csrich010-ux/tiny-win32-zig/releases/latest/download/tiny-win32-zig-ja-arm64.zip) |
 
-Unzip it and run whichever one you need.
+Most PCs are x64. ARM64 is for Snapdragon machines, such as the newer Surface Pro. Unzip it and run whichever one you need.
+
+Changes are listed on the [releases page](https://github.com/csrich010-ux/tiny-win32-zig/releases/latest).
 
 The programs are not code-signed, so Windows may show a "Windows protected your PC" screen the first time. Click "More info", then "Run anyway".
 
