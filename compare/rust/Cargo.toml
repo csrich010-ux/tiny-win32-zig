@@ -1,0 +1,15 @@
+[package]
+name = "listfiles"
+version = "0.1.0"
+edition = "2021"
+
+[[bin]]
+name = "listfiles"
+path = "main.rs"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
