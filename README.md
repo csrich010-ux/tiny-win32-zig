@@ -2,9 +2,21 @@
 
 [日本語](README.ja.md)
 
+![QR Code Maker](docs/demo.gif)
+
 Sixteen native Windows apps in pure Zig and raw Win32. 2.2 MB for all of them, 73 to 218 KB each. No libc, no GUI toolkit, no third-party packages, not even a bindings library.
 
 They are real tools for office chores (Excel files, PDFs, renaming, QR codes, screenshots), and they look like Windows XP freeware on purpose.
+
+To build it yourself (Zig 0.17.1, also works from Linux or macOS):
+
+```
+git clone https://github.com/csrich010-ux/tiny-win32-zig
+cd tiny-win32-zig
+zig build
+```
+
+The exes end up in zig-out/en and zig-out/ja. If you only want to use them, the zips below are enough.
 
 ![screenshots](docs/screenshots-en.png)
 

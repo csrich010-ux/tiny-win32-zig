@@ -2,9 +2,21 @@
 
 [English](README.md)
 
+![QRコード作成](docs/demo.gif)
+
 Zig と Win32 API だけで書いた Windows ソフト 16 本です。全部で 2.2 MB、1 本あたり 73〜218 KB。libc も GUI ツールキットも外部パッケージも使っていません。Win32 の宣言も自前です。
 
 中身は Excel、PDF、ファイル名の変更、QR コード、画面キャプチャなど、事務仕事で使う道具です。見た目はわざと Windows XP のころのフリーソフトに寄せています。
+
+自分でビルドする場合 (Zig 0.17.1。Linux や macOS からでも作れます):
+
+```
+git clone https://github.com/csrich010-ux/tiny-win32-zig
+cd tiny-win32-zig
+zig build
+```
+
+zig-out/ja と zig-out/en にできます。使うだけなら下の zip で足ります。
 
 ![画面](docs/screenshots-ja.png)
 
